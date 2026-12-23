@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monthly budgets · SpendWise</title>
+  <link rel="stylesheet" href="/webjars/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script defer src="/js/app.js"></script>
+</head>
+<body>
+<nav th:replace="~{shared :: nav}"></nav>
+<main class="container">
+  
+  <header><h1>Monthly budgets</h1><form class="inline" method="get"><label>Month <input type="month" name="month" th:value="${date}" required></label><button>View</button></form></header>
+<section><h2>New spending limit</h2>
+<form class="inline" method="post" th:action="@{/budgets}">
+  <input type="hidden" name="month" th:value="${date.monthValue}"><input type="hidden" name="year" th:value="${date.year}">
+  <label>Scope<select name="categoryId"><option value="">Overall</option>
+    <option th:each="c : ${categories}" th:if="${c.type.name()=='EXPENSE'}" th:value="${c.id}" th:text="${c.name}"></option>
+  </select></label>
+  <label>Amount (₹)<input type="number" name="amount" step=".01" min=".01" required ></label><button>Set budget</button>
+</form></section>
+<section><h2>Progress</h2><div th:replace="~{shared :: progress}"></div></section>
+<section th:unless="${s.budgets.isEmpty()}"><h2>Edit limits</h2>
+<article class="inline" th:each="item : ${s.budgets}">
+  <b th:text="${item.name}"></b>
+  <form class="inline" method="post" th:action="@{/budgets/{id}(id=${item.id})}">
+    <input type="hidden" name="month" th:value="${date.monthValue}"><input type="hidden" name="year" th:value="${date.year}"><input type="hidden" name="categoryId" th:value="${item.categoryId}">
+    <label>Amount (₹)<input type="number" name="amount" step=".01" min=".01" required th:value="${item?.amount}"></label><button>Update</button>
+  </form>
+  <form method="post" th:action="@{/budgets/{id}/delete(id=${item.id})}"><input type="hidden" name="month" th:value="${date}"><button class="danger">Delete</button></form>
+</article></section>
+</main>
+</body>
+</html>

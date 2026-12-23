@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categories · SpendWise</title>
+  <link rel="stylesheet" href="/webjars/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script defer src="/js/app.js"></script>
+</head>
+<body>
+<nav th:replace="~{shared :: nav}"></nav>
+<main class="container">
+  
+  <header><h1>Categories</h1></header>
+<section><h2>New category</h2>
+<form class="inline" method="post" th:action="@{/categories}">
+  <label>Name<input name="name" required maxlength="60"></label>
+  <label>Type<select name="type"><option value="EXPENSE" th:selected="${newCategory != null and newCategory.type != null and newCategory.type.name()=='EXPENSE'}">Expense</option><option value="INCOME" th:selected="${newCategory != null and newCategory.type != null and newCategory.type.name()=='INCOME'}">Income</option></select></label><button>Add category</button>
+</form></section>
+<section><h2>Your categories</h2>
+<article class="inline" th:each="item : ${categories}">
+  <form method="post" class="inline" th:action="@{/categories/{id}(id=${item.id})}">
+    <label>Name<input name="name" required maxlength="60" th:value="${item.name}"></label>
+    <label>Type<select name="type"><option value="EXPENSE" th:selected="${item != null and item.type != null and item.type.name()=='EXPENSE'}">Expense</option><option value="INCOME" th:selected="${item != null and item.type != null and item.type.name()=='INCOME'}">Income</option></select></label><button>Update</button>
+  </form>
+  <form method="post" th:action="@{/categories/{id}/delete(id=${item.id})}"><button class="danger">Delete</button></form>
+</article></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+target/
+.env*
+.vscode/
+.idea/
+*.log
+*.local.properties
+/config/
+node_modules/
+*.class
+*.iml
+*.csv
+*.pid
+/docs/*
+!/docs/dashboard.png
+admin.cnf
+db.properties
+first.sql

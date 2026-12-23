@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account · SpendWise</title>
+  <link rel="stylesheet" href="/webjars/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script defer src="/js/app.js"></script>
+</head>
+<body class="auth">
+
+<main class="container">
+  <a href="/" class="brand">SpendWise</a>
+  <header><h1>Create account</h1></header>
+<p th:if="${param.error}" class="expense">Incorrect email or password.</p>
+<p th:if="${param.registered}">Account created. Sign in below.</p>
+<p th:if="${param.logout}">You have signed out.</p>
+<form class="stack" method="post" th:action="@{/register}">
+  <label>Full name<input name="fullName" autocomplete="name" required maxlength="100"></label>
+  <label>Email<input name="email" autocomplete="username" type="email" required maxlength="190"></label>
+  <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></label>
+  <small>Use at least 8 characters and at most 72 UTF-8 bytes.</small>
+  <button>Create account</button>
+  <a href="/login">Already registered? Sign in</a>
+</form>
+</main>
+</body>
+</html>
